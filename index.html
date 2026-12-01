@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Eungenius Office | AI 비서실</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --claude: #d97757;
+      --gemini: #4285f4;
+      --pickle: #10b981;
+      --chatgpt: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px 16px 60px; max-width: 720px; margin: 0 auto; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    header h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    header p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .badge { font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    h2 { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 24px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; }
+    .card.claude::before { background: var(--claude); }
+    .card.gemini::before { background: var(--gemini); }
+    .card.pickle::before { background: var(--pickle); }
+    .card.chatgpt::before { background: var(--chatgpt); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .ai-name { font-weight: 700; font-size: 1rem; }
+    .ai-role { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .ai-desc { font-size: 0.82rem; color: var(--muted); }
+    .pipeline { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .input-row input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none; }
+    .input-row select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 8px; border-radius: 10px; font-size: 0.82rem; }
+    .input-row button { background: var(--accent); color: #0f172a; border: none; padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .task-item { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.86rem; }
+    .task-left { display: flex; align-items: center; gap: 8px; flex: 1; }
+    .stage { font-size: 0.7rem; padding: 2px 7px; border-radius: 6px; font-weight: 600; background: #334155; color: #e2e8f0; white-space: nowrap; }
+    .del-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 2px 6px; }
+    .del-btn:hover { color: #ef4444; }
+    .workflow { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .step { flex: 1; min-width: 120px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; font-size: 0.78rem; }
+    .step strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .step span { color: var(--muted); font-size: 0.72rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Eungenius Office</h1>
+      <p>Personal Media Branding HQ</p>
+    </div>
+    <span class="badge">4-AI Active</span>
+  </header>
+
+  <h2>AI 팀원 & 역할</h2>
+  <div class="grid">
+    <div class="card claude">
+      <div class="card-header"><span class="ai-name">Claude</span></div>
+      <div class="ai-role">수석 에디터 & 아키텍트</div>
+      <div class="ai-desc">최종 원고 집필, 톤앤매너 통일, 깃허브 마크다운 구조화</div>
+    </div>
+    <div class="card gemini">
+      <div class="card-header"><span class="ai-name">Gemini</span></div>
+      <div class="ai-role">총괄 PM & 리서치 본부장</div>
+      <div class="ai-desc">대용량 아카이브 분석, 실시간 리서치, 구글 시트/드라이브 연동</div>
+    </div>
+    <div class="card pickle">
+      <div class="card-header"><span class="ai-name">Pickle</span></div>
+      <div class="ai-role">현장 실행 비서 & 모니터링</div>
+      <div class="ai-desc">매일 트렌드 브리핑, 웹 스크랩, 깃허브 커밋 및 실행 대행</div>
+    </div>
+    <div class="card chatgpt">
+      <div class="card-header"><span class="ai-name">ChatGPT</span></div>
+      <div class="ai-role">아이디어 뱅크 & 레드팀</div>
+      <div class="ai-desc">제목·썸네일 후킹 아이디어, 초안 비판적 검수</div>
+    </div>
+  </div>
+
+  <h2>콘텐츠 파이프라인</h2>
+  <div class="pipeline">
+    <div class="input-row">
+      <select id="stageSelect">
+        <option value="수집">1.수집</option>
+        <option value="기획">2.기획</option>
+        <option value="집필">3.집필</option>
+        <option value="검수">4.검수</option>
+      </select>
+      <input type="text" id="taskInput" placeholder="새 콘텐츠 주제 입력..." />
+      <button onclick="addTask()">추가</button>
+    </div>
+    <ul class="task-list" id="taskList"></ul>
+  </div>
+
+  <h2>기본 워크플로우</h2>
+  <div class="workflow">
+    <div class="step"><strong>1. 수집</strong><span>Pickle</span></div>
+    <div class="step"><strong>2. 기획</strong><span>Gemini</span></div>
+    <div class="step"><strong>3. 집필</strong><span>Claude</span></div>
+    <div class="step"><strong>4. 검수</strong><span>ChatGPT</span></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'eungenius_office_tasks_v1';
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+      { stage: '기획', text: 'Eungenius 브랜드 핵심 카테고리 확정' },
+      { stage: '수집', text: '이번 주 관심 분야 트렌드 레퍼런스 스크랩' }
+    ];
+
+    function render() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+        li.innerHTML = `
+          <div class="task-left">
+            <span class="stage">${t.stage}</span>
+            <span>${t.text}</span>
+          </div>
+          <button class="del-btn" onclick="deleteTask(${i})">✕</button>
+        `;
+        list.appendChild(li);
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const stage = document.getElementById('stageSelect').value;
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.unshift({ stage, text });
+      input.value = '';
+      render();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      render();
+    }
+
+    document.getElementById('taskInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    render();
+  </script>
+</body>
+</html>
